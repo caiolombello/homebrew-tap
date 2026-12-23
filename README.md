@@ -12,10 +12,10 @@ brew install caiolombello/tap/bornage
 
 Formulae build from the source of a tagged release.
 
-## Update a formula
+## Updates
 
-Change `url` and `sha256` in `Formula/`, open a pull request and wait for CI. It installs, tests and audits the formula on macOS and Linux.
+A daily workflow looks for a new release. It installs, tests and audits the formula on macOS, then opens a pull request. Close and reopen that pull request to run CI on Linux too, then merge it. To check at once, run the Bump workflow:
 
 ```sh
-curl -sL https://github.com/caiolombello/bornage/archive/refs/tags/vX.Y.Z.tar.gz | shasum -a 256
+gh workflow run bump.yml -R caiolombello/homebrew-tap
 ```
