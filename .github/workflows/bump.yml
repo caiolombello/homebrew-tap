@@ -34,7 +34,7 @@ jobs:
           sed -i '' -e "s|^  url \".*\"|  url \"$url\"|" -e "s|^  sha256 \".*\"|  sha256 \"$sum\"|" Formula/bornage.rb
           git diff --stat
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-      - name: Test it here, because a pull request opened by a workflow does not start CI
+      - name: Test it here, because CI on a pull request opened by a workflow waits for approval
         if: steps.bump.outputs.tag
         run: |
           brew style caiolombello/tap
@@ -51,4 +51,4 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "bornage ${TAG#v}"
           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "bornage-$TAG"
           gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "bornage-$TAG" --title "bornage ${TAG#v}" \
-            --body "Installed, tested and audited on macOS in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Linux CI does not run on this pull request by itself. Close and reopen it to start CI."
+            --body "Installed, tested and audited on macOS in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. CI on this pull request, which also covers Linux, waits for your approval."

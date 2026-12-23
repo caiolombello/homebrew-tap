@@ -14,7 +14,7 @@ Formulae build from the source of a tagged release.
 
 ## Updates
 
-A daily workflow looks for a new release. It installs, tests and audits the formula on macOS, then opens a pull request. Close and reopen that pull request to run CI on Linux too, then merge it. To check at once, run the Bump workflow:
+A daily workflow looks for a new release. It installs, tests and audits the formula on macOS, then opens a pull request. Approve the waiting CI run on that pull request to test Linux too, then merge it. To check at once, run the Bump workflow:
 
 ```sh
 gh workflow run bump.yml -R caiolombello/homebrew-tap
