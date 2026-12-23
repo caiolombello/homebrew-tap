@@ -1,8 +1,8 @@
 class Bornage < Formula
   desc "Read-only AWS inventory for people and terminal agents"
   homepage "https://caiolombello.github.io/bornage/"
-  url "https://github.com/caiolombello/bornage/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "b7b5bb34b3537364aea016902a5ffdc7b692db38bee38059a4274fdb23b4315a"
+  url "https://github.com/caiolombello/bornage/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "f54ac456796258bdb955769fbff8510b3e49814f9d04b016d76d857384def7ed"
   license "Apache-2.0"
   head "https://github.com/caiolombello/bornage.git", branch: "main"
 
